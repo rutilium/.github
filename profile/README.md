@@ -2,67 +2,67 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rutilium/.github/main/profile/logos/rutilium-logo-fond-sombre.svg"><img src="https://raw.githubusercontent.com/rutilium/.github/main/profile/logos/rutilium-logo.svg" alt="Rutilium" width="360"></picture>
 </p>
 
-<p align="center"><strong>Un navigateur web écrit en Rust, de l'analyseur HTML au moteur JavaScript.</strong></p>
+<p align="center"><strong>A web browser written in Rust, from the HTML parser to the JavaScript engine.</strong></p>
 
-Rutilium réécrit en Rust chaque bloc d'un navigateur moderne : analyse HTML, DOM, style,
-mise en page, texte, peinture, rendu par le processeur graphique, réseau et moteur JavaScript.
-Aucune dépendance C ou C++ n'est compilée, et `unsafe` est interdit dans 20 crates sur 22.
-Cible actuelle : Windows.
+Rutilium rewrites every building block of a modern browser in Rust: HTML parsing, DOM, style,
+layout, text, painting, GPU rendering, networking and the JavaScript engine. No C or C++
+dependency is compiled in, and `unsafe` is forbidden in 20 of its 22 crates.
+Current target: Windows.
 
 > [!WARNING]
-> **Rutilium est une pré-alpha.** Ce n'est pas encore un navigateur de tous les jours :
-> beaucoup de sites réels ne s'affichent pas correctement, les cookies ne survivent pas à la
-> fermeture et le bac à sable n'est pas terminé. Aucune version n'est publiée ; il se compile
-> depuis les sources. Ne l'utilisez pas pour des données sensibles.
+> **Rutilium is pre-alpha.** It is not a daily-driver browser yet: many real websites do not
+> render correctly, cookies do not survive a restart and the sandbox is not finished. No
+> release has been published; it is built from source. Do not use it for sensitive data.
 
-## Les quatre projets
+## The four projects
 
-| | Projet | Rôle |
+| | Project | Role |
 |---|---|---|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rutilium/.github/main/profile/logos/rutilium-logo-fond-sombre.svg"><img src="https://raw.githubusercontent.com/rutilium/.github/main/profile/logos/rutilium-logo.svg" alt="Rutilium" width="150"></picture> | [`rutilium`][rutilium] | Le navigateur : fenêtre, onglets, espaces, vue scindée, et toute la chaîne de rendu, du HTML à l'image. |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rutilium/.github/main/profile/logos/anatase-logo-fond-sombre.svg"><img src="https://raw.githubusercontent.com/rutilium/.github/main/profile/logos/anatase-logo.svg" alt="Anatase" width="150"></picture> | [`anatase`][anatase] | Le moteur JavaScript : analyseur, bytecode à registres, interpréteur, ramasse-miettes, modules, expressions rationnelles, `Temporal`. |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rutilium/.github/main/profile/logos/brookite-logo-fond-sombre.svg"><img src="https://raw.githubusercontent.com/rutilium/.github/main/profile/logos/brookite-logo.svg" alt="Brookite" width="150"></picture> | [`brookite`][brookite] | Le moteur CSS : syntaxe, sélecteurs, cascade. |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rutilium/.github/main/profile/logos/sagenite-logo-fond-sombre.svg"><img src="https://raw.githubusercontent.com/rutilium/.github/main/profile/logos/sagenite-logo.svg" alt="Sagenite" width="150"></picture> | [`sagenite`][sagenite] | Le réseau : HTTP/1.1, HTTP/2, TLS, cookies. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rutilium/.github/main/profile/logos/rutilium-logo-fond-sombre.svg"><img src="https://raw.githubusercontent.com/rutilium/.github/main/profile/logos/rutilium-logo.svg" alt="Rutilium" width="150"></picture> | [`rutilium`][rutilium] | The browser: window, tabs, spaces, split view, and the whole rendering pipeline, from HTML to pixels. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rutilium/.github/main/profile/logos/anatase-logo-fond-sombre.svg"><img src="https://raw.githubusercontent.com/rutilium/.github/main/profile/logos/anatase-logo.svg" alt="Anatase" width="150"></picture> | [`anatase`][anatase] | The JavaScript engine: parser, register-based bytecode, interpreter, garbage collector, modules, regular expressions, `Temporal`. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rutilium/.github/main/profile/logos/brookite-logo-fond-sombre.svg"><img src="https://raw.githubusercontent.com/rutilium/.github/main/profile/logos/brookite-logo.svg" alt="Brookite" width="150"></picture> | [`brookite`][brookite] | The CSS engine: syntax, selectors, cascade. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rutilium/.github/main/profile/logos/sagenite-logo-fond-sombre.svg"><img src="https://raw.githubusercontent.com/rutilium/.github/main/profile/logos/sagenite-logo.svg" alt="Sagenite" width="150"></picture> | [`sagenite`][sagenite] | The network stack: HTTP/1.1, HTTP/2, TLS, cookies. |
 
-Le rutile, l'anatase et la brookite sont trois formes cristallines du dioxyde de titane ;
-la sagénite est un rutile en fines aiguilles.
+Rutile, anatase and brookite are three crystal forms of titanium dioxide; sagenite is rutile
+grown as fine needles.
 
-**Un seul dépôt pour l'instant.** Les quatre projets vivent aujourd'hui dans
-[`rutilium/oxyde`][depot], l'ancien nom du projet. Les trois moteurs y sont des crates
-du dossier `crates/` ; ils n'ont pas encore de dépôt à eux et en sortiront à terme.
+**One repository for now.** The code of all four projects currently lives in
+[`rutilium/oxyde`][depot], named after the project's former name. The three engines are
+crates in its `crates/` folder and will move to repositories of their own later.
 
-## Où en est Rutilium
+## Where Rutilium stands
 
-L'avancement se lit dans les suites de tests publiques, pas à l'œil. Chiffres des rapports
-publiés dans le dépôt, à la date de chaque rapport :
+Progress is read from public test suites, not judged by eye. Figures from the reports
+published in the repository, as of the date of each report:
 
-| Mesure | Résultat |
+| Measure | Result |
 |---|---|
-| [test262][test262] (conformité ECMAScript, `anatase`) | 48 501 tests réussis sur 48 795 (99,4 %) |
-| [Web Platform Tests, `dom/`][wpt-dom] | 540 fichiers entièrement réussis sur 774 (69,8 %) |
-| [Web Platform Tests, `html/`][wpt-html] | 2 398 fichiers sur 7 308 (32,8 %) |
-| [Web Platform Tests, mise en page CSS][wpt-css] | 587 fichiers sur 2 269 (25,9 %) |
-| [Web Platform Tests, tests de référence de `css/`][wpt-reference] | 3 485 tests sur 7 210 (48,3 %) |
-| [50 sites courants][sites], page d'accueil jugée sur capture | 19 lisibles (15 novembre 2026) |
+| [test262][test262] (ECMAScript conformance, `anatase`) | 48,501 of 48,795 tests pass (99.4%) |
+| [Web Platform Tests, `dom/`][wpt-dom] | 540 of 774 files pass entirely (69.8%) |
+| [Web Platform Tests, `html/`][wpt-html] | 2,398 of 7,308 files (32.8%) |
+| [Web Platform Tests, CSS layout][wpt-css] | 587 of 2,269 files (25.9%) |
+| [Web Platform Tests, `css/` reference tests][wpt-reference] | 3,485 of 7,210 tests (48.3%) |
+| [50 popular websites][sites], home page judged from a screenshot | 19 readable (15 November 2026) |
 
-Pour les Web Platform Tests, le taux compte les fichiers dont tous les sous-tests passent :
-c'est le plus sévère des deux taux publiés. Les autres mesures et les écarts connus sont dans
-le dossier [`conformance/`][conformance]. Trois paliers sont définis dans la
-[feuille de route][feuille-de-route] (alpha, bêta, 1.0) ; l'alpha n'est pas encore atteint.
+For the Web Platform Tests, the rate counts files in which every subtest passes: it is the
+stricter of the two published rates. The other measures and the known gaps are in the
+[`conformance/`][conformance] folder. The [roadmap][feuille-de-route] defines three
+milestones (alpha, beta, 1.0); alpha has not been reached yet. The reports and the
+documentation are currently written in French.
 
-## Essayer et contribuer
+## Try it and contribute
 
-Il faut Windows et Rust 1.90 ou plus récent. Depuis une copie du [dépôt][depot] :
+You need Windows and Rust 1.90 or later. From a checkout of the [repository][depot]:
 
 ```bash
 cargo run --release -p rutilium -- https://example.com
 ```
 
-Le [README][readme] décrit l'architecture et les avertissements,
-[CONTRIBUTING.md][contribuer] la méthode de travail, et [SECURITY.md][securite] la façon de
-signaler une faille. Rutilium est distribué sous licence BSD à trois clauses.
+The [README][readme] describes the architecture and the caveats,
+[CONTRIBUTING.md][contribuer] how the work is done, and [SECURITY.md][securite] how to
+report a vulnerability. Rutilium is released under the BSD 3-Clause license.
 
-<!-- Adresse du dépôt : à changer ici seulement, le jour où il sera renommé ou scindé. -->
+<!-- Repository address: change it here only, the day the repository is renamed or split. -->
 [depot]: https://github.com/rutilium/oxyde
 [readme]: https://github.com/rutilium/oxyde#readme
 [rutilium]: https://github.com/rutilium/oxyde/tree/main/crates/rutilium
